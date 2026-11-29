@@ -30,14 +30,20 @@ jobs:
             | jq -R . \
             | jq -s . \
             > content/index.json
+          echo "===== INDEX ====="
+          cat content/index.json
+
+          echo "===== CONTENT ====="
+          ls -la content
 
       - name: Commit changes
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
 
-          if ! git diff --quiet content/index.json; then
-            git add content/index.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
             git commit -m "Update test index"
             git push
           fi
