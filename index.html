@@ -1,122 +1,105 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Edu-Testy</title>
 
     <style>
-
-        :root{
-            --primary:#2563eb;
-            --primary-dark:#1d4ed8;
-            --bg:#f8fafc;
-            --card:#ffffff;
-            --border:#e2e8f0;
-            --text:#1e293b;
-            --muted:#64748b;
-        }
-
-        *{
-            box-sizing:border-box;
-        }
-
         body{
+            font-family:Segoe UI,Arial,sans-serif;
             margin:0;
-            font-family:Segoe UI, Arial, sans-serif;
-            background:var(--bg);
-            color:var(--text);
+            background:#f5f7fb;
+            color:#1f2937;
         }
 
         .container{
             max-width:1200px;
-            margin:auto;
+            margin:30px auto;
+            padding:0 20px;
+        }
+
+        .card{
+            background:#fff;
+            border:1px solid #dbe3ee;
+            border-radius:16px;
             padding:24px;
+            margin-bottom:24px;
         }
 
         h1{
             margin-top:0;
         }
 
-        .card{
-            background:var(--card);
-            border:1px solid var(--border);
-            border-radius:12px;
-            padding:20px;
-            margin-bottom:20px;
-        }
-
         .filters{
             display:grid;
-            gap:12px;
             grid-template-columns:
-        repeat(auto-fit,minmax(220px,1fr));
+        250px
+        250px
+        1fr;
+            gap:12px;
         }
 
-        input,
-        select{
-            width:100%;
-            padding:10px;
-            border:1px solid var(--border);
+        select,input{
+            padding:12px;
+            font-size:14px;
+            border:1px solid #d1d5db;
             border-radius:8px;
+        }
+
+        .test{
+            background:#fff;
+            border:1px solid #dbe3ee;
+            border-radius:12px;
+            padding:16px;
+            margin-bottom:12px;
+        }
+
+        .title{
+            font-size:18px;
+            font-weight:600;
+            margin-bottom:6px;
+        }
+
+        .meta{
+            color:#6b7280;
+            margin-bottom:12px;
         }
 
         .btn{
             display:inline-block;
             padding:10px 16px;
-            border-radius:8px;
-            text-decoration:none;
-            background:var(--primary);
+            background:#2563eb;
             color:white;
+            text-decoration:none;
+            border-radius:8px;
+            margin-right:8px;
         }
 
         .btn:hover{
-            background:var(--primary-dark);
+            background:#1d4ed8;
         }
 
-        .test{
-            background:white;
-            padding:18px;
-            border-radius:12px;
-            border:1px solid var(--border);
-            margin-bottom:12px;
+        .counter{
+            margin-bottom:15px;
+            color:#4b5563;
         }
 
-        .test-title{
-            font-weight:600;
-            font-size:18px;
-            margin-bottom:8px;
+        .small{
+            color:#6b7280;
+            font-size:14px;
         }
 
-        .meta{
-            color:var(--muted);
-            margin-bottom:12px;
-        }
+        @media(max-width:900px){
 
-        .actions{
-            display:flex;
-            gap:8px;
-            flex-wrap:wrap;
+            .filters{
+                grid-template-columns:1fr;
+            }
         }
-
-        .count{
-            margin-bottom:16px;
-            color:var(--muted);
-        }
-
-        .loader{
-            color:var(--muted);
-        }
-
-        code{
-            background:#eef2ff;
-            padding:2px 6px;
-            border-radius:4px;
-        }
-
     </style>
 </head>
+
 <body>
 
 <div class="container">
@@ -132,17 +115,17 @@
 
         <ol>
             <li>Znajdź interesujący test.</li>
-            <li>Kliknij „Uruchom test”.</li>
-            <li>Otworzy się szablon wykonujący test.</li>
+            <li>Kliknij "Pobierz MD".</li>
+            <li>Uruchom szablon testu.</li>
+            <li>Wczytaj pobrany plik MD.</li>
         </ol>
 
-        <p>
-            <a class="btn"
-               href="test-template.html"
-               target="_blank">
-                Otwórz szablon testu
-            </a>
-        </p>
+        <a
+                class="btn"
+                href="test-template.html"
+                target="_blank">
+            Otwórz szablon testu
+        </a>
 
     </div>
 
@@ -161,109 +144,256 @@
             </select>
 
             <input
-                    type="text"
                     id="termFilter"
-                    placeholder="Szukaj tematu, przedmiotu lub fragmentu nazwy..."
-            >
+                    placeholder="Szukaj tematu, przedmiotu lub fragmentu nazwy">
 
         </div>
 
     </div>
 
-    <div id="count" class="count"></div>
+    <div
+            id="counter"
+            class="counter">
+    </div>
 
     <div id="results">
-        <div class="loader">
-            Ładowanie listy testów...
-        </div>
+        Ładowanie listy testów...
     </div>
 
 </div>
 
 <script>
 
-    let tests = [];
+    let tests=[];
 
-    async function loadTests() {
+    function capitalize(text){
 
-        try {
+        if(!text) return "";
 
-            const response =
-                await fetch("content/index.json");
-
-            const files =
-                await response.json();
-
-            console.log("FILES:", files);
-
-            tests = files
-                .map(parseFileName)
-                .filter(Boolean);
-
-            console.log("PARSED:", tests);
-            buildFilters();
-            render();
-
-        } catch(error){
-
-            document.getElementById("results").innerHTML = `
-            <div class="card">
-                Nie udało się odczytać content/index.json
-            </div>
-        `;
-
-            console.error(error);
-        }
-
+        return text.charAt(0).toUpperCase()
+            + text.slice(1);
     }
 
-    function parseFileName(filename){
+    function parseFile(filename){
 
-        const clean =
-            filename.replace(".md","");
+        const clean=
+            filename.replace(/\.md$/i,'');
 
-        const parts =
-            clean.split("_");
+        const parts=
+            clean.split('_');
 
-        if(parts.length < 3){
+        if(parts.length!==4){
+
+            console.warn(
+                'Niepoprawna nazwa pliku:',
+                filename
+            );
+
             return null;
         }
 
-        const subject = parts[0];
-
-        const schoolClass = parts[1];
-
-        const id =
-            parts[parts.length - 1];
-
-        const topic =
-            parts
-                .slice(2,-1)
-                .join(" ")
-                .replaceAll("-", " ");
-
         return {
-            file: filename,
-            subject,
-            schoolClass,
-            topic,
-            id
+
+            file:filename,
+
+            subject:parts[0],
+
+            classNo:parts[1],
+
+            topic:
+                parts[2]
+                    .replaceAll('-',' '),
+
+            id:parts[3]
+
         };
+    }
+
+    async function loadTests(){
+
+        try{
+
+            const response=
+                await fetch('./content/index.json');
+
+            const files=
+                await response.json();
+
+            tests=
+                files
+                    .map(parseFile)
+                    .filter(x=>x!==null);
+
+            buildFilters();
+
+            render();
+
+        }
+        catch(error){
+
+            console.error(error);
+
+            document
+                .getElementById('results')
+                .innerHTML=
+                '<div class="card">Błąd wczytywania listy testów.</div>';
+        }
     }
 
     function buildFilters(){
 
-        const subjectFilter =
-            document.getElementById("subjectFilter");
+        const subjectSelect=
+            document.getElementById('subjectFilter');
 
-        const classFilter =
-            document.getElementById("classFilter");
+        const classSelect=
+            document.getElementById('classFilter');
 
-        const subjects =
+        const subjects=
             [...new Set(
-                tests.map(t => t.subject)
+                tests.map(t=>t.subject)
             )].sort();
 
-        const classes =
+        const classes=
             [...new Set(
-                tests
+                tests.map(t=>t.classNo)
+            )].sort();
+
+        subjects.forEach(subject=>{
+
+            const option=
+                document.createElement('option');
+
+            option.value=subject;
+            option.textContent=
+                capitalize(subject);
+
+            subjectSelect.appendChild(option);
+
+        });
+
+        classes.forEach(cls=>{
+
+            const option=
+                document.createElement('option');
+
+            option.value=cls;
+            option.textContent=
+                'Klasa '+cls;
+
+            classSelect.appendChild(option);
+
+        });
+    }
+
+    function render(){
+
+        const subject=
+            document
+                .getElementById('subjectFilter')
+                .value
+                .toLowerCase();
+
+        const cls=
+            document
+                .getElementById('classFilter')
+                .value;
+
+        const term=
+            document
+                .getElementById('termFilter')
+                .value
+                .trim()
+                .toLowerCase();
+
+        const filtered=
+            tests.filter(test=>{
+
+                const subjectOk=
+                    !subject ||
+                    test.subject.toLowerCase()===subject;
+
+                const classOk=
+                    !cls ||
+                    test.classNo===cls;
+
+                const termOk=
+                    !term ||
+
+                    test.file
+                        .toLowerCase()
+                        .includes(term) ||
+
+                    test.topic
+                        .toLowerCase()
+                        .includes(term) ||
+
+                    test.subject
+                        .toLowerCase()
+                        .includes(term);
+
+                return (
+                    subjectOk &&
+                    classOk &&
+                    termOk
+                );
+            });
+
+        document
+            .getElementById('counter')
+            .innerHTML=
+
+            'Znaleziono <b>' +
+            filtered.length +
+            '</b> testów';
+
+        const html=
+            filtered.map(test=>`
+
+            <div class="test">
+
+                <div class="title">
+                    ${capitalize(test.subject)}
+                </div>
+
+                <div class="meta">
+                    Klasa ${test.classNo}
+                    |
+                    ${capitalize(test.topic)}
+                </div>
+
+                <a
+                    class="btn"
+                    href="content/${test.file}"
+                    target="_blank">
+                    Pobierz MD
+                </a>
+
+            </div>
+
+        `).join('');
+
+        document
+            .getElementById('results')
+            .innerHTML=
+            html ||
+            '<div class="small">Brak wyników.</div>';
+    }
+
+    document
+        .getElementById('subjectFilter')
+        .addEventListener('change',render);
+
+    document
+        .getElementById('classFilter')
+        .addEventListener('change',render);
+
+    document
+        .getElementById('termFilter')
+        .addEventListener('input',render);
+
+    loadTests();
+
+</script>
+
+</body>
+</html>
