@@ -15,7 +15,7 @@ function element(){
 }
 const els = new Map();
 const document={body:element(),documentElement:{setAttribute(){}},getElementById(id){if(id==='embedded-content')return null;if(!els.has(id))els.set(id,element());return els.get(id)},createElement:element,createTextNode:text=>({textContent:text}),querySelector(){return {value:'study'}},querySelectorAll(){return []}};
-const context={document,window:{},URL:{},Blob:function(){},setInterval(){},clearInterval(){},setTimeout(){},Math,Number,String,Array,Object,RegExp,Error,console,alert(){},confirm(){return true}};
+const context={document,window:{},URL:{},URLSearchParams,Blob:function(){},setInterval(){},clearInterval(){},setTimeout(){},Math,Number,String,Array,Object,RegExp,Error,console,alert(){},confirm(){return true}};
 vm.runInNewContext(script,context);
 const core=context.window.EduTestCore;
 assert.ok(core,'HTML should expose its parser for the test harness');
@@ -26,6 +26,11 @@ assert.match(theoryWithHeading,/## Ważne pojęcie/,'theory parser should retain
 assert.match(core.renderMarkdown(theoryWithHeading),/<h3>Dodatkowy nagłówek<\/h3>/);
 assert.deepEqual(Array.from(quiz.questions,x=>x.type),['single','multiple','true_false','open']);
 assert.equal(quiz.meta.theme,'warm-sea');
+assert.equal(core.testNameFromSearch('?test=biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md'),'biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md','the test query should return a Markdown filename');
+assert.equal(core.testNameFromSearch(''),null,'the test query should be optional');
+assert.throws(()=>core.testNameFromSearch('?test=../private.md'),/tym samym folderze/,'the test query should not allow paths outside the template folder');
+assert.match(html,/async function autoLoadTestFromQuery\(\)/,'the template should auto-load a test named in the query string');
+assert.match(html,/if\(load\(markdown\)\)\$\('loader'\)\.classList\.add\('hidden'\)/,'successful query loading should collapse the Markdown loader');
 const quotedMetadata=core.parse(content.replace('title: Tajemnice łąki','title: "Tajemnice łąki"').replace('subject: Przyroda',"subject: 'Przyroda'").replace('icon: 🌼','icon: „🌼”').replace('theme: warm-sea','theme: "warm-sea"'));
 assert.equal(quotedMetadata.meta.title,'Tajemnice łąki','outer quotes around the title should be removed');
 assert.equal(quotedMetadata.meta.subject,'Przyroda','outer quotes around the subject should be removed');
