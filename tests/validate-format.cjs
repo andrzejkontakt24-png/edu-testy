@@ -27,8 +27,11 @@ assert.match(core.renderMarkdown(theoryWithHeading),/<h3>Dodatkowy nagłówek<\/
 assert.deepEqual(Array.from(quiz.questions,x=>x.type),['single','multiple','true_false','open']);
 assert.equal(quiz.meta.theme,'warm-sea');
 assert.equal(core.testNameFromSearch('?test=biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md'),'biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md','the test query should return a Markdown filename');
+assert.equal(core.testNameFromSearch('?test=/content/biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md'),'/content/biologia_5_dzial-2-samozywnosc-cudzozywnosc-oddychanie_b7f29c.md','the test query should accept a root-relative content folder');
+assert.equal(core.testNameFromSearch('?test=content/example.md'),'content/example.md','the test query should accept a relative subfolder');
 assert.equal(core.testNameFromSearch(''),null,'the test query should be optional');
-assert.throws(()=>core.testNameFromSearch('?test=../private.md'),/tym samym folderze/,'the test query should not allow paths outside the template folder');
+assert.throws(()=>core.testNameFromSearch('?test=../private.md'),/poza folder projektu/,'the test query should not allow paths outside the project folder');
+assert.throws(()=>core.testNameFromSearch('?test=//example.com/test.md'),/tej samej witryny/,'the test query should reject external origins');
 assert.match(html,/async function autoLoadTestFromQuery\(\)/,'the template should auto-load a test named in the query string');
 assert.match(html,/if\(load\(markdown\)\)\$\('loader'\)\.classList\.add\('hidden'\)/,'successful query loading should collapse the Markdown loader');
 const quotedMetadata=core.parse(content.replace('title: Tajemnice łąki','title: "Tajemnice łąki"').replace('subject: Przyroda',"subject: 'Przyroda'").replace('icon: 🌼','icon: „🌼”').replace('theme: warm-sea','theme: "warm-sea"'));

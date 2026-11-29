@@ -17,7 +17,7 @@ Interaktywny szablon do nauki i symulacji sprawdzianu. Wymaga tylko przeglądark
 4. Ustaw liczbę pytań, czas i opcję losowania. Uruchom Nauka albo Sprawdzian, klikając całą odpowiednią kartę.
 5. „Wygeneruj samodzielny HTML” zapisuje aplikację z osadzoną i automatycznie wczytywaną treścią. W gotowym pliku nie ma sekcji „Wczytaj zestaw” ani przycisków eksportu; można go przekazać uczniowi bez pliku MD.
 
-Możesz też automatycznie wczytać zestaw przez adres `test-template.html?test=nazwa-pliku.md`. Po poprawnym wczytaniu sekcja wyboru pliku zostanie ukryta. Ze względu na ograniczenia przeglądarek wymaga to otwarcia szablonu przez lokalny serwer HTTP; przy bezpośrednim otwarciu `file://` przeglądarka nie pozwala stronie odczytać sąsiedniego pliku MD.
+Możesz też automatycznie wczytać zestaw przez adres `test-template.html?test=content/nazwa-pliku.md` (lub `/content/nazwa-pliku.md` dla ścieżki od katalogu witryny). Po poprawnym wczytaniu sekcja wyboru pliku zostanie ukryta. Ze względu na ograniczenia przeglądarek wymaga to otwarcia szablonu przez lokalny serwer HTTP; przy bezpośrednim otwarciu `file://` przeglądarka nie pozwala stronie odczytać pliku MD.
 
 W trybie Nauka odpowiedź jest oceniana dopiero po kliknięciu „Sprawdź odpowiedź”. Po sprawdzeniu uczeń widzi ocenę, poprawną odpowiedź i wyjaśnienie. Zakończenie sesji pokazuje odpowiedzi i wyniki wszystkich pytań w podsumowaniu.
 
