@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edu-Testy</title>
+
+    <style>
+
+        :root{
+            --primary:#2563eb;
+            --primary-dark:#1d4ed8;
+            --bg:#f8fafc;
+            --card:#ffffff;
+            --border:#e2e8f0;
+            --text:#1e293b;
+            --muted:#64748b;
+        }
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Segoe UI, Arial, sans-serif;
+            background:var(--bg);
+            color:var(--text);
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            padding:24px;
+        }
+
+        h1{
+            margin-top:0;
+        }
+
+        .card{
+            background:var(--card);
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        .filters{
+            display:grid;
+            gap:12px;
+            grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:10px;
+            border:1px solid var(--border);
+            border-radius:8px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 16px;
+            border-radius:8px;
+            text-decoration:none;
+            background:var(--primary);
+            color:white;
+        }
+
+        .btn:hover{
+            background:var(--primary-dark);
+        }
+
+        .test{
+            background:white;
+            padding:18px;
+            border-radius:12px;
+            border:1px solid var(--border);
+            margin-bottom:12px;
+        }
+
+        .test-title{
+            font-weight:600;
+            font-size:18px;
+            margin-bottom:8px;
+        }
+
+        .meta{
+            color:var(--muted);
+            margin-bottom:12px;
+        }
+
+        .actions{
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+        }
+
+        .count{
+            margin-bottom:16px;
+            color:var(--muted);
+        }
+
+        .loader{
+            color:var(--muted);
+        }
+
+        code{
+            background:#eef2ff;
+            padding:2px 6px;
+            border-radius:4px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📚 Edu-Testy</h1>
+
+        <p>
+            Repozytorium testów edukacyjnych zapisanych
+            w formacie Markdown.
+        </p>
+
+        <ol>
+            <li>Znajdź interesujący test.</li>
+            <li>Kliknij „Uruchom test”.</li>
+            <li>Otworzy się szablon wykonujący test.</li>
+        </ol>
+
+        <p>
+            <a class="btn"
+               href="test-template.html"
+               target="_blank">
+                Otwórz szablon testu
+            </a>
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Wyszukiwarka testów</h2>
+
+        <div class="filters">
+
+            <select id="subjectFilter">
+                <option value="">Wszystkie przedmioty</option>
+            </select>
+
+            <select id="classFilter">
+                <option value="">Wszystkie klasy</option>
+            </select>
+
+            <input
+                    type="text"
+                    id="termFilter"
+                    placeholder="Szukaj tematu, przedmiotu lub fragmentu nazwy..."
+            >
+
+        </div>
+
+    </div>
+
+    <div id="count" class="count"></div>
+
+    <div id="results">
+        <div class="loader">
+            Ładowanie listy testów...
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    let tests = [];
+
+    async function loadTests() {
+
+        try {
+
+            const response =
+                await fetch("content/index.json");
+
+            const files =
+                await response.json();
+
+            tests = files
+                .map(parseFileName)
+                .filter(Boolean);
+
+            buildFilters();
+            render();
+
+        } catch(error){
+
+            document.getElementById("results").innerHTML = `
+            <div class="card">
+                Nie udało się odczytać content/index.json
+            </div>
+        `;
+
+            console.error(error);
+        }
+
+    }
+
+    function parseFileName(filename){
+
+        const clean =
+            filename.replace(".md","");
+
+        const parts =
+            clean.split("_");
+
+        if(parts.length < 3){
+            return null;
+        }
+
+        const subject = parts[0];
+
+        const schoolClass = parts[1];
+
+        const id =
+            parts[parts.length - 1];
+
+        const topic =
+            parts
+                .slice(2,-1)
+                .join(" ")
+                .replaceAll("-", " ");
+
+        return {
+            file: filename,
+            subject,
+            schoolClass,
+            topic,
+            id
+        };
+    }
+
+    function buildFilters(){
+
+        const subjectFilter =
+            document.getElementById("subjectFilter");
+
+        const classFilter =
+            document.getElementById("classFilter");
+
+        const subjects =
+            [...new Set(
+                tests.map(t => t.subject)
+            )].sort();
+
+        const classes =
+            [...new Set(
+                tests
