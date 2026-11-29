@@ -194,10 +194,13 @@
             const files =
                 await response.json();
 
+            console.log("FILES:", files);
+
             tests = files
                 .map(parseFileName)
                 .filter(Boolean);
 
+            console.log("PARSED:", tests);
             buildFilters();
             render();
 
