@@ -284,7 +284,33 @@
        .difficulty{font-weight:700}.difficulty.easy{background:#dcfce7;color:#166534}.difficulty.medium{background:#fef3c7;color:#92400e}.difficulty.hard{background:#fee2e2;color:#991b1b}
        button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
        @media(max-width:620px){.hero-banner{padding:20px;align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.main-body{padding:20px}.mode-cards{grid-template-columns:1fr}.config-row{align-items:flex-start}.timer-inline-row{gap:8px}.app-footer{padding:0 20px 18px;display:grid;gap:5px}}
-       .animation-card{display:flex;align-items:center;justify-content:center;min-height:210px;border-radius:1px;background:linear-gradient(145deg,#fff,var(--soft));overflow:hidden}.animation-card iframe{display:block;width:250px;height:230px;border:0}
+        .animation-card {
+         border-radius: 1px;
+         background: linear-gradient(145deg, #fff, var(--soft));
+         overflow: hidden;
+        }
+
+        .animation-card__header {
+         cursor: pointer;
+         padding: 8px 12px;
+         font-weight: 600;
+         user-select: none;
+         list-style: revert;
+        }
+
+        .animation-card__body {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         min-height: 210px;
+        }
+
+        .animation-card iframe {
+         display: block;
+         width: 250px;
+         height: 230px;
+         border: 0;
+        }
 </style>
 </head>
 <body data-theme="warm-sea">
@@ -319,9 +345,19 @@
   <section id="result" class="hidden" tabindex="-1"><div class="view-top-nav"><button class="btn-home-inline" id="resultHomeTop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Strona główna</button><h2>Podsumowanie</h2></div><div id="report"></div><div class="review-toolbar" aria-label="Filtruj pytania"><button class="review-filter" data-filter="all" aria-pressed="true">Wszystkie</button><button class="review-filter" data-filter="wrong" aria-pressed="false">Błędne</button><button class="review-filter" data-filter="correct" aria-pressed="false">Poprawne</button></div><div class="review-table-wrap"><table class="review-table"><thead><tr><th scope="col">Pytania i odpowiedzi</th><th scope="col">Ocena</th></tr></thead><tbody id="reviewRows"></tbody></table></div><div class="view-bottom-nav"><button class="btn-home-inline" id="resultHomeBottom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Strona główna</button><div class="row"><button id="retry-wrong" class="btn btn-secondary">Przećwicz ponownie źle odpowiedziane</button><button id="repeat-all" class="btn btn-primary">Powtórz cały test</button></div></div></section>
   <section id="theory-screen" class="hidden"><div class="view-top-nav"><button class="btn-home-inline" id="theoryHomeTop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Strona główna</button></div><div class="theory-container"><h2>Przypomnienie teorii</h2><div id="theoryPageBody" class="theory-markdown"></div></div><div class="view-bottom-nav"><button class="btn-home-inline" id="theoryHomeBottom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Strona główna</button></div></section>
  </div>
- <div class="animation-card">
-  <iframe src="https://lottie.host/embed/f46d0dba-4f96-46db-b536-f3b705c6ed26/sqFupBH1NR.lottie" title="Animacja edukacyjna" loading="lazy" aria-label="Animacja edukacyjna"></iframe>
- </div>
+
+ <details class="animation-card" open>
+  <summary class="animation-card__header"></summary>
+  <div class="animation-card__body">
+   <iframe
+           src="https://lottie.host/embed/f46d0dba-4f96-46db-b536-f3b705c6ed26/sqFupBH1NR.lottie"
+           title="Animacja edukacyjna"
+           loading="lazy"
+           aria-label="Animacja edukacyjna"
+   ></iframe>
+  </div>
+ </details>
+
  <footer class="view-bottom-nav app-footer"><span>EduTest · działa offline</span><span>Treść wczytywana lokalnie z pliku Markdown</span></footer>
 </div>
 <div id="confirm-end-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-end-title"><div class="modal-box"><h3 id="confirm-end-title">Czy na pewno zakończyć sesję?</h3><p id="confirm-end-summary">Sprawdzono już 0 pytań. Po zakończeniu zobaczysz podsumowanie.</p><div class="modal-actions"><button id="cancelEnd" class="btn btn-secondary">Anuluj</button><button id="confirmEnd" class="btn btn-primary">Tak, zakończ sesję</button></div></div></div>
@@ -492,5 +528,14 @@ async function autoLoadTestFromQuery(){let name;try{name=testNameFromSearch(wind
 if(raw)load(raw);
 autoLoadTestFromQuery();
 })();
+
+const btn = document.getElementById('toggleAnimBtn');
+const wrapper = document.getElementById('animWrapper');
+
+btn.addEventListener('click', () => {
+ const isHidden = wrapper.style.display === 'none';
+ wrapper.style.display = isHidden ? 'block' : 'none';
+ btn.textContent = isHidden ? 'Zwiń animację' : 'Pokaż animację';
+});
 </script>
 </body></html>
