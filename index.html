@@ -107,59 +107,105 @@
         }
 
     </style>
+    <style>
+        :root,[data-theme="warm-sea"]{--primary:#2A7F8E;--secondary:#58A4B0;--soft:#D6E5E3;--page-bg:#FAFCFC;--card-bg:#fff;--text:#1e293b;--text-muted:#475569}
+        [data-theme="olive-sunset"]{--primary:#6B7A3A;--secondary:#A4B465;--soft:#DCCB8D;--page-bg:#FAF8F1}
+        [data-theme="lime-garden"]{--primary:#7BA05B;--secondary:#A7C957;--soft:#DDE5B6;--page-bg:#FBFDF7}
+        [data-theme="pistachio-cream"]{--primary:#6F9963;--secondary:#A7C4A0;--soft:#D8E6D1;--page-bg:#FCFDFB}
+        [data-theme="sage-modern"]{--primary:#758E67;--secondary:#A3B18A;--soft:#DAD7CD;--page-bg:#F9FAF7}
+        [data-theme="mediterranean-olive"]{--primary:#556B2F;--secondary:#A68A64;--soft:#DCC9A3;--page-bg:#FBFAF5}
+        [data-theme="eucalyptus-fresh"]{--primary:#4F7C75;--secondary:#84A59D;--soft:#CFE0DC;--page-bg:#FAFCFB}
+        [data-theme="tropical-sand"]{--primary:#3E8E7E;--secondary:#89C2B0;--soft:#E9D8A6;--page-bg:#FFFCF7}
+        [data-theme="forest-honey"]{--primary:#587157;--secondary:#B08968;--soft:#E6CCB2;--page-bg:#FCFAF8}
+        [data-theme="golden-peach"]{--primary:#F28482;--secondary:#F6BD60;--soft:#F7EDE2;--page-bg:#FFFCFA}
+        *{box-sizing:border-box}html{overflow-y:scroll;scrollbar-gutter:stable}
+        body{padding:24px 16px;background:linear-gradient(0deg,var(--page-bg) 50%,var(--soft) 100%);color:var(--text);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+        .container{width:100%;max-width:1080px;padding:0;background:var(--card-bg);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.06);overflow:hidden}
+        .hero-banner{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px 32px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
+        .hero-left{display:flex;align-items:center;gap:16px}.subject-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.2);font-size:1.9rem}
+        .hero-title h1{margin:0;font-size:1.55rem}.hero-title p{margin:5px 0 0;opacity:.92}
+        .hero-actions{display:flex;align-items:center;gap:10px}.btn-prefs{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 14px;background:rgba(255,255,255,.18);color:#fff;font-size:.88rem;font-weight:600;cursor:pointer}.btn-prefs:hover{background:rgba(255,255,255,.3)}
+        .btn-prefs svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+        .main-body{padding:26px 32px 22px}.preferences-panel{display:none;margin:0 32px 22px;padding:18px;background:var(--page-bg);border:1px solid var(--soft);border-radius:12px}
+        .preferences-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.preferences-close{border:0;border-radius:8px;padding:5px 9px;background:transparent;color:var(--text-muted);font-size:1.45rem;line-height:1;cursor:pointer}.preferences-close:hover{background:var(--soft)}
+        .palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:12px}.palette-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--soft);border-radius:10px;background:#fff;color:var(--text);font-size:.88rem;font-weight:600;cursor:pointer;text-align:left}.palette-btn.active{border-color:var(--primary);background:var(--page-bg)}.swatches{display:flex;gap:3px}.swatch{width:12px;height:12px;border-radius:50%}
+        .card{margin:0 32px 20px;padding:22px 24px;border:1px solid var(--soft);border-radius:14px;background:#fff}.intro-card{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:center;background:var(--page-bg)}.intro-card h2{margin:7px 0 8px;font-size:1.4rem}.intro-card p{color:var(--text-muted);line-height:1.55}.eyebrow{color:var(--primary);font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+        .steps{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none;color:var(--text-muted);font-size:.86rem}.steps li{display:flex;align-items:center;gap:7px}.step-number{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:var(--primary);font-size:.76rem;font-weight:700}
+        .animation-card{display:flex;align-items:center;justify-content:center;min-height:210px;border-radius:14px;background:linear-gradient(145deg,#fff,var(--soft));overflow:hidden}.animation-card iframe{display:block;width:250px;height:230px;border:0}
+        .filters{grid-template-columns:minmax(170px,220px) minmax(150px,190px) minmax(200px,1fr)}input,select{width:100%;min-height:42px;padding:9px 12px;background:#fff;color:var(--text);font:inherit}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--primary) 25%,transparent);border-color:var(--primary)}
+        .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:1.12rem}.section-heading svg{width:20px;height:20px;color:var(--primary);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .counter{margin:15px 34px;color:var(--text-muted);font-size:.9rem}.results-card{margin:0 32px 20px;overflow:hidden;border:1px solid var(--soft);border-radius:13px;background:#fff}.table-wrap{overflow-x:auto}
+        table{width:100%;border-collapse:separate;border-spacing:0;min-width:650px}.results-table th,.results-table td{padding:12px 14px;vertical-align:middle}.results-table thead{background:var(--primary);color:#fff;font-size:.83rem}.results-table thead th{background:var(--primary);color:#fff;text-align:left}.results-table tbody tr+tr td{border-top:1px solid #e8eeee}.results-table tbody tr:hover{background:var(--page-bg)}.results-table th:nth-child(1){width:15%}.results-table th:nth-child(2){width:9%}.results-table th:nth-child(4){width:25%}.results-table th:last-child,.results-table td:last-child{width:58px;padding-left:4px;padding-right:10px;text-align:center}
+        .file{color:var(--text-muted);font-size:.78rem;overflow-wrap:anywhere}.subject-chip{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:.82rem;font-weight:700}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;border:0;background:var(--primary);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}.btn-primary,.btn-secondary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled),.btn-secondary:hover:not(:disabled){background:var(--primary);filter:brightness(.92)}.launch-test{width:36px;height:36px;padding:0;border-radius:8px}.launch-test svg{width:19px;height:19px}.empty-state{padding:22px;color:var(--text-muted);text-align:center}.app-footer{padding:0 32px 22px;color:var(--text-muted);font-size:.82rem;opacity:.7}
+        button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+        @media(max-width:700px){body{padding:12px 8px}.hero-banner{align-items:flex-start;flex-direction:column;padding:20px}.hero-actions{width:100%}.main-body{padding:20px}.card,.results-card{margin-left:20px;margin-right:20px}.preferences-panel{margin-left:20px;margin-right:20px}.intro-card{grid-template-columns:1fr}.animation-card{min-height:170px}.animation-card iframe{height:180px}.filters{grid-template-columns:1fr}.steps{gap:10px}.counter{margin-left:22px;margin-right:22px}.app-footer{padding:0 20px 18px}}
+    </style>
 </head>
-<body>
+<body data-theme="warm-sea">
 
 <div class="container">
 
-    <div class="card">
+    <header class="hero-banner">
+        <div class="hero-left">
+            <div class="subject-icon" aria-hidden="true">📚</div>
+            <div class="hero-title">
+                <h1>Edu-Testy</h1>
+                <p>Wybierz zestaw i ucz się we własnym tempie.</p>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <button id="preferencesToggle" class="btn-prefs" type="button" aria-expanded="false" aria-controls="preferencesPanel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.8.76l-.04.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.5-1.1 1.7 1.7 0 0 0-.9.25l-.07.05-2.94-1.7.02-.08a1.7 1.7 0 0 0-.76-1.8L6.5 16.2v-3.4l.08-.03a1.7 1.7 0 0 0 1.1-1.5 1.7 1.7 0 0 0-.25-.9l-.05-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.8-.76L11 6.55h3.4l.03.08a1.7 1.7 0 0 0 1.5 1.1 1.7 1.7 0 0 0 .9-.25l.07-.05 2.94 1.7-.02.08a1.7 1.7 0 0 0 .76 1.8l.07.04v3.4z"/></svg>
+                Preferencje
+            </button>
+        </div>
+    </header>
 
-        <h1>📚 Edu-Testy</h1>
+    <section id="preferencesPanel" class="preferences-panel" aria-label="Preferencje wyglądu">
+        <div class="preferences-heading">
+            <strong>Wybierz paletę kolorystyczną aplikacji:</strong>
+            <button id="closePreferences" class="preferences-close" type="button" aria-label="Zamknij preferencje" title="Zamknij preferencje">×</button>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+    </section>
 
-        <p>
-            Repozytorium testów edukacyjnych zapisanych w formacie Markdown.
-        </p>
+    <div class="card intro-card">
 
-        <ol>
-            <li>Wyszukaj interesujący test.</li>
-            <li>Kliknij „Uruchom test”.</li>
-            <li>Test zostanie otwarty automatycznie w szablonie.</li>
-        </ol>
-        <iframe
-                src="https://embed.lottiefiles.com/animation/umPtBW5amb"
-                style="width: 360px; height: 360px; border: 0; overflow: hidden;"
-                loading="lazy"
-                title="Free Live chatbot Animation"
-                allowfullscreen
-        ></iframe>
-        <p>
-            <a
-                    class="btn"
-                    href="test-template.html"
-                    target="_blank">
+        <div class="intro-copy">
+            <span class="eyebrow">Biblioteka zestawów</span>
+            <h2>Znajdź test dla siebie</h2>
+
+            <p>Repozytorium testów edukacyjnych zapisanych w formacie Markdown. Wybierz przedmiot, klasę lub temat, a potem uruchom zestaw.</p>
+
+            <a class="btn btn-primary" href="test-template.html" target="_blank" rel="noopener">
                 Otwórz pusty szablon
             </a>
-        </p>
+        </div>
+        <div class="animation-card">
+            <iframe src="https://lottie.host/embed/d9fe091f-5491-42fa-8e22-9f005c0f9ea9/snOauUSQTx.lottie" title="Animacja edukacyjna" loading="lazy" aria-label="Animacja edukacyjna"></iframe>
+        </div>
 
     </div>
 
-    <div class="card">
+    <div class="card search-card">
 
-        <h2>Wyszukiwarka testów</h2>
+        <h2 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>Wyszukiwarka testów</h2>
 
         <div class="filters">
 
-            <select id="subjectFilter">
+            <select id="subjectFilter" aria-label="Filtruj według przedmiotu">
                 <option value="">Wszystkie przedmioty</option>
             </select>
 
-            <select id="classFilter">
+            <select id="classFilter" aria-label="Filtruj według klasy">
                 <option value="">Wszystkie klasy</option>
             </select>
 
             <input
                     id="termFilter"
-                    placeholder="Szukaj po nazwie testu lub pliku">
+                    placeholder="Szukaj po nazwie testu lub pliku"
+                    aria-label="Szukaj po nazwie testu lub pliku">
 
         </div>
 
@@ -167,16 +213,49 @@
 
     <div
             id="counter"
-            class="counter">
+            class="counter"
+            aria-live="polite">
     </div>
 
-    <div id="results">
+    <div id="results" class="results-card table-wrap">
         Ładowanie...
     </div>
 
+    <footer class="app-footer">EduTest · zestawy otwierane lokalnie z plików Markdown</footer>
+
 </div>
-<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js" type="module"></script>
 <script>
+
+    const themes=['warm-sea','olive-sunset','lime-garden','pistachio-cream','sage-modern','mediterranean-olive','eucalyptus-fresh','tropical-sand','forest-honey','golden-peach'];
+    const themeLabels=['🌊 Warm Sea','🌅 Olive Sunset','🍋 Lime Garden','🌿 Pistachio Cream','🌱 Sage Modern','🫒 Mediterranean Olive','🌾 Eucalyptus Fresh','🏝️ Tropical Sand','🍯 Forest Honey','🍑 Golden Peach'];
+    const themeSwatches=['#2A7F8E','#6B7A3A','#7BA05B','#6F9963','#758E67','#556B2F','#4F7C75','#3E8E7E','#587157','#F28482'];
+    function setTheme(theme,save=true){
+        if(!themes.includes(theme)) return;
+        document.body.dataset.theme=theme;
+        document.documentElement.dataset.theme=theme;
+        document.querySelectorAll('.palette-btn').forEach(button=>{
+            const active=button.dataset.theme===theme;
+            button.classList.toggle('active',active);
+            button.setAttribute('aria-pressed',String(active));
+        });
+        if(save){try{localStorage.setItem('eduTestTheme',theme)}catch{}}
+    }
+    themes.forEach((theme,index)=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='palette-btn';button.dataset.theme=theme;button.setAttribute('aria-pressed','false');
+        const swatches=document.createElement('span');swatches.className='swatches';
+        const swatch=document.createElement('span');swatch.className='swatch';swatch.style.background=themeSwatches[index];swatches.append(swatch);
+        button.append(swatches,document.createTextNode(themeLabels[index]));
+        button.addEventListener('click',()=>setTheme(theme));
+        document.getElementById('paletteGrid').append(button);
+    });
+    let savedTheme='warm-sea';try{savedTheme=localStorage.getItem('eduTestTheme')||'warm-sea'}catch{}
+    setTheme(savedTheme,false);
+    const preferencesPanel=document.getElementById('preferencesPanel');
+    const preferencesToggle=document.getElementById('preferencesToggle');
+    function setPreferencesOpen(open){preferencesPanel.style.display=open?'block':'none';preferencesToggle.setAttribute('aria-expanded',String(open))}
+    preferencesToggle.addEventListener('click',()=>setPreferencesOpen(preferencesPanel.style.display!=='block'));
+    document.getElementById('closePreferences').addEventListener('click',()=>setPreferencesOpen(false));
 
     let tests=[];
 
@@ -337,15 +416,15 @@
 
         const html=`
 
-    <table>
+    <table class="results-table">
 
         <thead>
             <tr>
-                <th>Przedmiot</th>
-                <th>Klasa</th>
-                <th>Nazwa testu</th>
-                <th>Plik</th>
-                <th>Akcja</th>
+                <th scope="col">Przedmiot</th>
+                <th scope="col">Klasa</th>
+                <th scope="col">Nazwa testu</th>
+                <th scope="col">Plik</th>
+                <th scope="col">Akcja</th>
             </tr>
         </thead>
 
@@ -355,9 +434,7 @@
 
             <tr>
 
-                <td>
-                    ${capitalize(test.subject)}
-                </td>
+                <td><span class="subject-chip">${capitalize(test.subject)}</span></td>
 
                 <td>
                     ${test.classNo}
@@ -374,12 +451,12 @@
                 <td>
 
                     <a
-                        class="btn"
+                        class="btn btn-primary launch-test"
                         href="test-template.html?test=content/${encodeURIComponent(test.file)}"
-                        target="_blank">
-
-                        Uruchom test
-
+                        target="_blank" rel="noopener"
+                        aria-label="Uruchom test: ${capitalize(test.topic)}"
+                        title="Uruchom test">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>
                     </a>
 
                 </td>
