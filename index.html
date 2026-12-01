@@ -135,9 +135,9 @@
         .filters{grid-template-columns:minmax(170px,220px) minmax(150px,190px) minmax(200px,1fr)}input,select{width:100%;min-height:42px;padding:9px 12px;background:#fff;color:var(--text);font:inherit}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--primary) 25%,transparent);border-color:var(--primary)}
         .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:1.12rem}.section-heading svg{width:20px;height:20px;color:var(--primary);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
         .counter{margin:15px 34px;color:var(--text-muted);font-size:.9rem}.results-card{margin:0 32px 20px;overflow:hidden;border:1px solid var(--soft);border-radius:13px;background:#fff}.table-wrap{overflow-x:auto}
-        table{width:100%;border-collapse:separate;border-spacing:0;min-width:650px}.results-table th,.results-table td{padding:12px 14px;vertical-align:middle}.results-table thead{background:var(--primary);color:#fff;font-size:.83rem}.results-table thead th{background:var(--primary);color:#fff;text-align:left}.results-table tbody tr+tr td{border-top:1px solid #e8eeee}.results-table tbody tr:hover{background:var(--page-bg)}.results-table th:nth-child(1){width:15%}.results-table th:nth-child(2){width:9%}.results-table th:nth-child(4){width:25%}.results-table th:last-child,.results-table td:last-child{width:58px;padding-left:4px;padding-right:10px;text-align:center}
+        table{width:100%;border-collapse:separate;border-spacing:0;min-width:700px}.results-table th,.results-table td{padding:12px 14px;vertical-align:middle}.results-table thead{background:var(--primary);color:#fff;font-size:.83rem}.results-table thead th{background:var(--primary);color:#fff;text-align:left}.results-table tbody tr+tr td{border-top:1px solid #e8eeee}.results-table tbody tr:hover{background:var(--page-bg)}.results-table th:nth-child(1){width:15%}.results-table th:nth-child(2){width:9%}.results-table th:nth-child(4){width:25%}.results-table th:last-child,.results-table td:last-child{width:98px;padding-left:4px;padding-right:8px;text-align:center}.table-actions{display:flex;align-items:center;justify-content:center;gap:6px}
         .file{color:var(--text-muted);font-size:.78rem;overflow-wrap:anywhere}.subject-chip{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:.82rem;font-weight:700}
-        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;border:0;background:var(--primary);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}.btn-primary,.btn-secondary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled),.btn-secondary:hover:not(:disabled){background:var(--primary);filter:brightness(.92)}.launch-test{width:36px;height:36px;padding:0;border-radius:8px}.launch-test svg{width:19px;height:19px}.empty-state{padding:22px;color:var(--text-muted);text-align:center}.app-footer{padding:0 32px 22px;color:var(--text-muted);font-size:.82rem;opacity:.7}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;border:0;background:var(--primary);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}.btn-primary,.btn-secondary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled),.btn-secondary:hover:not(:disabled){background:var(--primary);filter:brightness(.92)}.btn:disabled{background:#cbd5e1!important;color:#64748b!important;cursor:not-allowed}.table-actions .launch-test,.table-actions .download-test{width:36px;height:36px;padding:0;border-radius:8px;flex:none}.table-actions svg{width:19px;height:19px}.download-status{margin:0 34px 12px;color:var(--text-muted);font-size:.88rem}.download-status:empty{display:none}.empty-state{padding:22px;color:var(--text-muted);text-align:center}.app-footer{padding:0 32px 22px;color:var(--text-muted);font-size:.82rem;opacity:.7}
         button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
         @media(max-width:700px){body{padding:12px 8px}.hero-banner{align-items:flex-start;flex-direction:column;padding:20px}.hero-actions{width:100%}.main-body{padding:20px}.card,.results-card{margin-left:20px;margin-right:20px}.preferences-panel{margin-left:20px;margin-right:20px}.intro-card{grid-template-columns:1fr}.animation-card{min-height:170px}.animation-card iframe{height:180px}.filters{grid-template-columns:1fr}.steps{gap:10px}.counter{margin-left:22px;margin-right:22px}.app-footer{padding:0 20px 18px}}
     </style>
@@ -217,6 +217,8 @@
             aria-live="polite">
     </div>
 
+    <p id="downloadStatus" class="download-status" role="status" aria-live="polite"></p>
+
     <div id="results" class="results-card table-wrap">
         Ładowanie...
     </div>
@@ -258,6 +260,57 @@
     document.getElementById('closePreferences').addEventListener('click',()=>setPreferencesOpen(false));
 
     let tests=[];
+    let exportEnginePromise;
+
+    function loadExportEngine(){
+        if(exportEnginePromise)return exportEnginePromise;
+        exportEnginePromise=new Promise((resolve,reject)=>{
+            const frame=document.createElement('iframe');
+            frame.title='Generator samodzielnych testów';
+            frame.setAttribute('aria-hidden','true');
+            frame.tabIndex=-1;
+            frame.style.cssText='position:fixed;left:-10000px;bottom:0;width:1px;height:1px;border:0;visibility:hidden';
+            frame.onload=()=>{
+                const api=frame.contentWindow?.EduTestCore;
+                if(api?.buildStandaloneHtml&&api.parse)resolve(api);
+                else reject(new Error('Nie udało się uruchomić generatora z szablonu.'));
+            };
+            frame.onerror=()=>reject(new Error('Nie udało się wczytać szablonu HTML.'));
+            frame.src='./test-template.html';
+            document.body.append(frame);
+        });
+        return exportEnginePromise;
+    }
+
+    async function downloadStandaloneTest(test,button){
+        const status=document.getElementById('downloadStatus');
+        button.disabled=true;
+        status.textContent='Przygotowuję samodzielny plik HTML…';
+        try{
+            const [markdownResponse,templateResponse]=await Promise.all([
+                fetch('./content/'+encodeURIComponent(test.file)),
+                fetch('./test-template.html')
+            ]);
+            if(!markdownResponse.ok)throw new Error('Nie udało się pobrać zestawu Markdown.');
+            if(!templateResponse.ok)throw new Error('Nie udało się pobrać szablonu HTML.');
+            const [markdown,template,api]=await Promise.all([markdownResponse.text(),templateResponse.text(),loadExportEngine()]);
+            const quiz=api.parse(markdown),standalone=api.buildStandaloneHtml(markdown,template);
+            const title=String(quiz.meta.title||test.topic).normalize('NFC').replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-+|-+$/g,'')||test.file.replace(/\.md$/i,'');
+            const filename=title+'.html',objectUrl=URL.createObjectURL(new Blob([standalone],{type:'text/html;charset=utf-8'}));
+            const link=document.createElement('a');link.href=objectUrl;link.download=filename;link.style.display='none';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+            status.textContent='Pobrano samodzielny test: '+filename;
+        }catch(error){
+            console.error(error);
+            status.textContent='Nie udało się przygotować testu: '+error.message;
+        }finally{button.disabled=false}
+    }
+
+    document.getElementById('results').addEventListener('click',event=>{
+        const button=event.target.closest('.download-test');
+        if(!button)return;
+        const filename=decodeURIComponent(button.dataset.file||''),test=tests.find(item=>item.file===filename);
+        if(test)downloadStandaloneTest(test,button);
+    });
 
     function capitalize(text){
 
@@ -424,7 +477,7 @@
                 <th scope="col">Klasa</th>
                 <th scope="col">Nazwa testu</th>
                 <th scope="col">Plik</th>
-                <th scope="col">Akcja</th>
+                <th scope="col">Akcje</th>
             </tr>
         </thead>
 
@@ -449,16 +502,24 @@
                 </td>
 
                 <td>
-
-                    <a
-                        class="btn btn-primary launch-test"
-                        href="test-template.html?test=content/${encodeURIComponent(test.file)}"
-                        target="_blank" rel="noopener"
-                        aria-label="Uruchom test: ${capitalize(test.topic)}"
-                        title="Uruchom test">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>
-                    </a>
-
+                    <div class="table-actions">
+                        <a
+                            class="btn btn-primary launch-test"
+                            href="test-template.html?test=content/${encodeURIComponent(test.file)}"
+                            target="_blank" rel="noopener"
+                            aria-label="Uruchom test: ${capitalize(test.topic)}"
+                            title="Uruchom test">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-primary download-test"
+                            data-file="${encodeURIComponent(test.file)}"
+                            aria-label="Pobierz samodzielny HTML: ${capitalize(test.topic)}"
+                            title="Pobierz samodzielny HTML">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                        </button>
+                    </div>
                 </td>
 
             </tr>
