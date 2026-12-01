@@ -246,7 +246,7 @@ I ______ my keys while I ______ off the bus.
 ### ANSWER
 A
 ### EXPLANATION
-Zgubienie biletu to krótkie zdarzenie, a wysiadanie trwało: lost / was getting.
+Zgubienie kluczy to krótkie zdarzenie, a wysiadanie trwało: lost / was getting.
 
 ## Q12
 type: single
@@ -391,9 +391,9 @@ Wybierz wszystkie poprawne zdania w Past Continuous.
 - id: D
   text: We were waiting for the bus.
 ### ANSWER
-A;B;D
+A,B,D
 ### EXPLANATION
-Poprawne formy to was doing, were playing i were waiting. W opcji C brakuje końcówki -ing: should be „was cooking”.
+Poprawne formy to was doing, were playing i were waiting. W opcji C brakuje końcówki -ing: powinno być „was cooking”.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -415,7 +415,7 @@ Wybierz wszystkie zdania, w których poprawnie użyto Past Simple.
 - id: D
   text: They bought some souvenirs.
 ### ANSWER
-A;B;D
+A,B,D
 ### EXPLANATION
 Went, saw i bought to formy Past Simple. Opcja C jest w Past Continuous.
 ### SCORING
@@ -439,7 +439,7 @@ Wybierz wszystkie poprawne uzupełnienia: „While I ______, my sister ______”
 - id: D
   text: read / was watching TV
 ### ANSWER
-A;C;D
+A,C,D
 ### EXPLANATION
 Wszystkie trzy kombinacje są gramatycznie możliwe; wybór zależy od tego, którą czynność chcemy pokazać jako trwającą.
 ### SCORING
