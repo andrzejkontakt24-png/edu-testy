@@ -172,8 +172,9 @@ async function bootStandalone(markdown){
  assert.equal(bootEls.get('reviewRows').children.length,3,'end summary should render a non-collapsible row for each question');
  assert.equal(bootEls.get('result').classList.contains('hidden'),false);
  assert.ok(bootEls.get('reviewRows').children.every(row=>row.children.length===2),'each question should use one compact row with a separate rating cell');
+  assert.deepEqual(bootEls.get('reviewRows').children.map(row=>row.children[0].children[0].children[0].textContent),['1.','2.','3.'],'review numbering should remain sequential instead of restarting in each rendered Markdown list');
  const wrongRow=bootEls.get('reviewRows').children.find(row=>row.dataset.status==='wrong');
- assert.equal(wrongRow.children[0].children[0].textContent,'2. '+quiz.questions[1].question);
+  assert.equal(wrongRow.children[0].children[0].children[0].textContent,'2.');
  assert.equal(wrongRow.children[0].children[1].children[0].textContent,'Twoja odpowiedź:');
  assert.equal(wrongRow.children[0].children[2].className,'review-line review-correct-line');
  assert.match(wrongRow.children[1].children[0].innerHTML,/lucide-circle-x/,'incorrect rating cell should contain only the red icon');
