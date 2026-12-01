@@ -55,7 +55,7 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-Wybierz poprawną formę: Yesterday I ______ cycling with my friends.
+Uzupełnij lukę właściwą formą: Yesterday I _____ cycling with my friends.
 ### OPTIONS
 - id: A
   text: went
@@ -73,7 +73,7 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-At 7 p.m. last night, we ______ dinner.
+Uzupełnij lukę właściwą formą: At 7 p.m. last night, we _____ dinner.
 ### OPTIONS
 - id: A
   text: had
@@ -91,7 +91,7 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-While Mum ______ the washing-up, Dad was laying the table.
+Uzupełnij lukę właściwą formą: While Mum _____ the washing-up, Dad was laying the table.
 ### OPTIONS
 - id: A
   text: did
@@ -109,7 +109,7 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-I ______ my homework when my friend called me.
+Uzupełnij lukę właściwą formą: I _____ my homework when my friend called me.
 ### OPTIONS
 - id: A
   text: did
@@ -127,7 +127,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-They ______ to the cinema last Saturday.
+Uzupełnij lukę właściwą formą: They _____ to the cinema last Saturday.
 ### OPTIONS
 - id: A
   text: went
@@ -145,7 +145,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-She ______ a comic when the phone rang.
+Uzupełnij lukę właściwą formą: She _____ a comic when the phone rang.
 ### OPTIONS
 - id: A
   text: read
@@ -163,7 +163,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-We ______ for the bus when it started to rain.
+Uzupełnij lukę właściwą formą: We _____ for the bus when it started to rain.
 ### OPTIONS
 - id: A
   text: waited
@@ -181,7 +181,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-My brother ______ a model plane last weekend.
+Uzupełnij lukę właściwą formą: My brother _____ a model plane last weekend.
 ### OPTIONS
 - id: A
   text: made
@@ -199,7 +199,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-The students ______ quietly when the teacher came into the classroom.
+Uzupełnij lukę właściwą formą: The students _____ quietly when the teacher came into the classroom.
 ### OPTIONS
 - id: A
   text: talked
@@ -217,7 +217,7 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-While we ______ by train, we met an old friend.
+Uzupełnij lukę właściwą formą: While we _____ by train, we met an old friend.
 ### OPTIONS
 - id: A
   text: travelled
@@ -235,7 +235,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-I ______ my keys while I ______ off the bus.
+Uzupełnij obie luki właściwymi formami: I _____ my keys while I _____ off the bus.
 ### OPTIONS
 - id: A
   text: lost / was getting
@@ -253,7 +253,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-When I ______ home, my parents ______ dinner.
+Uzupełnij obie luki właściwymi formami: When I _____ home, my parents _____ dinner.
 ### OPTIONS
 - id: A
   text: got / were having
@@ -271,7 +271,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-The sun ______ and the birds ______ when we arrived at the campsite.
+Uzupełnij obie luki właściwymi formami: The sun _____ and the birds _____ when we arrived at the campsite.
 ### OPTIONS
 - id: A
   text: shone / were singing
@@ -289,7 +289,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-He ______ the doorbell because he ______ to music.
+Uzupełnij obie luki właściwymi formami: He _____ the doorbell because he _____ to music.
 ### OPTIONS
 - id: A
   text: didn’t hear / was listening
@@ -307,7 +307,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-While Dad ______ the car, Mum ______ lunch.
+Uzupełnij obie luki właściwymi formami: While Dad _____ the car, Mum _____ lunch.
 ### OPTIONS
 - id: A
   text: washed / prepared
@@ -428,7 +428,7 @@ type: multiple
 points: 2
 difficulty: hard
 ### QUESTION
-Wybierz wszystkie poprawne uzupełnienia: „While I ______, my sister ______”.
+Wybierz wszystkie poprawne uzupełnienia luk: „While I _____, my sister _____”.
 ### OPTIONS
 - id: A
   text: was reading / was watching TV
@@ -452,7 +452,7 @@ type: open
 points: 2
 difficulty: easy
 ### QUESTION
-Uzupełnij zdanie właściwą formą: „Yesterday we ______ (go) to the mountains.”
+Uzupełnij lukę właściwą formą: „Yesterday we _____ (go) to the mountains.”
 ### ANSWER
 Yesterday we went to the mountains.
 ### EXPLANATION
@@ -470,7 +470,7 @@ type: open
 points: 2
 difficulty: easy
 ### QUESTION
-Uzupełnij zdanie właściwą formą: „At 7 p.m. I ______ (do) my homework.”
+Uzupełnij lukę właściwą formą: „At 7 p.m. I _____ (do) my homework.”
 ### ANSWER
 At 7 p.m. I was doing my homework.
 ### EXPLANATION
@@ -488,7 +488,7 @@ type: open
 points: 2
 difficulty: medium
 ### QUESTION
-Uzupełnij zdanie właściwymi formami: „I ______ (break) my phone while I ______ (run) for the bus.”
+Uzupełnij obie luki właściwymi formami: „I _____ (break) my phone while I _____ (run) for the bus.”
 ### ANSWER
 I broke my phone while I was running for the bus.
 ### EXPLANATION
@@ -506,7 +506,7 @@ type: open
 points: 2
 difficulty: medium
 ### QUESTION
-Uzupełnij zdanie właściwymi formami: „When the teacher ______ (come) in, the students ______ (talk).”
+Uzupełnij obie luki właściwymi formami: „When the teacher _____ (come) in, the students _____ (talk).”
 ### ANSWER
 When the teacher came in, the students were talking.
 ### EXPLANATION
