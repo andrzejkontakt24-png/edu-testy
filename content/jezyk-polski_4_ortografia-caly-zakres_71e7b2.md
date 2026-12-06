@@ -41,20 +41,20 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-Który z poniższych wyrazów piszemy z literą **ó** ze względu na wymianę **ó : o**?
+W którym z poniższych wyrazów w miejsce luki należy wpisać **ó** ze względu na wymianę **ó : o**?
 ### OPTIONS
 - id: A
-  text: dróżka
+  text: dr_żka
 - id: B
-  text: góra
+  text: k_ra (ptak domowy)
 - id: C
-  text: wróbel
+  text: s_kienka
 - id: D
-  text: kura
+  text: b_t
 ### ANSWER
 A
 ### EXPLANATION
-Wyraz **dróżka** piszemy przez **ó**, ponieważ wymienia się na **o** w wyrazie pokrewnym **droga**. Wyrazy *góra* i *wróbel* mają **ó** niewymienne, a *kura* piszemy przez **u**.
+Wpisujemy **ó** w wyrazie **dróżka**, ponieważ wymienia się ono na **o** w wyrazie pokrewnym **droga**. Wyrazy *kura*, *sukienka* i *but* piszemy przez **u**.
 
 ## Q2
 type: single
@@ -77,20 +77,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie wyrazy, w których **ó** wymienia się na **e** lub **a**.
+Zaznacz wszystkie luki, w których należy wpisać **ó** wymieniające się na **e** lub **a**.
 ### OPTIONS
 - id: A
-  text: pióro
+  text: pi_ro (wymiana na: pierze)
 - id: B
-  text: wrócić
+  text: wr_cić (wymiana na: wracać)
 - id: C
-  text: niósł
+  text: ni_sł (wymiana na: niesie)
 - id: D
-  text: stół
+  text: k_bek (brak wymiany)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-**Pióro** wymienia się na *pierze* (**ó : e**), **wrócić** na *wracać* (**ó : a**), a **niósł** na *niesie* (**ó : e**). Wyraz **stół** wymienia się na *stoły* (**ó : o**).
+Poprawne zapisy z **ó** to: **pióro** (*pierze* — **ó : e**), **wrócić** (*wracać* — **ó : a**) oraz **niósł** (*niesie* — **ó : e**). Wyraz **kubek** piszemy przez **u**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -115,31 +115,31 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyraz **królówna** piszemy przez **ó**, ponieważ zawiera cząstkę **-ówna**.
+Wyraz oznaczający córkę króla zapisujemy **królówna** (przez **ó**), ponieważ zawiera cząstkę **-ówna**.
 ### ANSWER
 true
 ### EXPLANATION
-Prawda. W zakończeniach **-ów**, **-ówka** oraz **-ówna** (np. *królówna, Kucówna*) piszemy **ó**.
+Prawda. W zakończeniach **-ów**, **-ówka** oraz **-ówna** (np. *królówna, Kucówna, Wojasówna*) piszemy **ó**.
 
 ## Q6
 type: multiple
 points: 2
 difficulty: hard
 ### QUESTION
-Zaznacz wyrazy z **ó niewymiennym**, których pisownię trzeba zapamiętać.
+Zaznacz wszystkie wyrazy z **ó niewymiennym**, które uzupełnia się literą **ó** na podstawie pamięci.
 ### OPTIONS
 - id: A
-  text: źródło
+  text: źr_dło
 - id: B
-  text: mózg
+  text: m_zg
 - id: C
-  text: brzózka
+  text: r_wnanie
 - id: D
-  text: równanie
+  text: m_zyka
 ### ANSWER
-A, B, D
+A, B, C
 ### EXPLANATION
-Wyrazy **źródło**, **mózg** i **równanie** mają **ó** niewymienne. Wyraz **brzózka** wymienia się na *brzezina* (**ó : e**).
+Wyrazy **źródło**, **mózg** i **równanie** mają **ó** niewymienne, które trzeba zapamiętać. Wyraz **muzyka** zapisujemy przez **u**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -190,20 +190,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Które wyrazy piszemy z **ż**, ponieważ wymienia się ono na **g** lub **z**?
+Zaznacz luki, w które należy wpisać **ż**, ponieważ wymienia się ono na **g** lub **z**.
 ### OPTIONS
 - id: A
-  text: książka
+  text: ksią_ka (bo księga)
 - id: B
-  text: zamrażarka
+  text: zamra_arka (bo mrozu)
 - id: C
-  text: marzec
+  text: ma_ec (bo marca)
 - id: D
-  text: uważny
+  text: uwa_ny (bo uwaga)
 ### ANSWER
 A, B, D
 ### EXPLANATION
-**Książka** wymienia się na *księga* (**ż : g**), **zamrażarka** na *mrozu* (**ż : z**), a **uważny** na *uwaga* (**ż : g**). Wyraz **marzec** piszemy przez **rz**, bo *marca* (**rz : r**).
+Litera **ż** pojawia się w wyrazach: **książka** (*księga* — **ż : g**), **zamrażarka** (*mrozu* — **ż : z**) oraz **uważny** (*uwaga* — **ż : g**). W wyrazie **marzec** wpisujemy **rz** (*marca* — **rz : r**).
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -245,11 +245,11 @@ type: open
 points: 1
 difficulty: easy
 ### QUESTION
-Uzupełnij brakującą literę (**rz** lub **ż**) w wyrazie: **b_eg** (np. rzeki). Wpisz cały wyraz.
+Zapisz cały wyraz po uzupełnieniu luki odpowiednim znakiem (**rz** lub **ż**): **b_eg** (np. rzeki).
 ### ANSWER
 brzeg
 ### EXPLANATION
-Piszemy **brzeg**, ponieważ **rz** występuje po spółgłosce **b** (por. *brzoza*).
+Poprawny zapis to **brzeg**, ponieważ **rz** występuje po spółgłosce **b** (por. *brzoza*).
 ### ACCEPT
 mode: exact
 values: brzeg
@@ -279,16 +279,16 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-Który z poniższych wyrazów jest wyjątkiem i na końcu piszemy go przez **h**, a nie przez **ch**?
+W którym z poniższych wyrazów na końcu należy dopisać **h**, a nie **ch**?
 ### OPTIONS
 - id: A
-  text: druh
+  text: dru_ (np. harcerski)
 - id: B
-  text: duch
+  text: du_ (zjawa)
 - id: C
-  text: dach
+  text: da_ (pokrycie budynku)
 - id: D
-  text: pech
+  text: pe_ (niepowodzenie)
 ### ANSWER
 A
 ### EXPLANATION
@@ -299,20 +299,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie wyrazy, które piszemy przez **h**, ponieważ są wyrazami obcego pochodzenia.
+Zaznacz wszystkie luki, które należy uzupełnić literą **h** (wyrazy obcego pochodzenia).
 ### OPTIONS
 - id: A
-  text: herbata
+  text: _erbata
 - id: B
-  text: horyzont
+  text: _oryzont
 - id: C
-  text: schronisko
+  text: s_ronisko
 - id: D
-  text: bohater
+  text: bo_ater
 ### ANSWER
 A, B, D
 ### EXPLANATION
-Wyrazy **herbata**, **horyzont** i **bohater** mają obcy rodowód, dlatego piszemy je przez **h**. Wyraz **schronisko** piszemy przez **ch**, ponieważ **ch** występuje po literze **s**.
+Wyrazy **herbata**, **horyzont** i **bohater** mają obcy rodowód, dlatego wpisujemy w nich **h**. W wyrazie **schronisko** wpisujemy **ch**, ponieważ dwuznak ten występuje po literze **s**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -348,7 +348,7 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-Wybierz poprawny zapis brakujących liter: **pi_ć** oraz **pi_ty**.
+Wybierz poprawny zapis brakujących liter w wyrazach: **pi_ć** oraz **pi_ty**.
 ### OPTIONS
 - id: A
   text: pięć, piąty
@@ -364,31 +364,35 @@ A
 Liczebnik główny zapisujemy **pięć** (przez **ę**), natomiast liczebnik porządkowy zapisujemy **piąty** (przez **ą**).
 
 ## Q19
-type: single
-points: 1
+type: multiple
+points: 2
 difficulty: medium
 ### QUESTION
-W którym zestawie wszystkie wyrazy zapisano poprawnie z samogłoską **ą**?
+Zaznacz wszystkie luki, w które należy wpisać samogłoskę nosową **ą**.
 ### OPTIONS
 - id: A
-  text: wąż, mąż, dąb, kąt
+  text: d_b (drzewo)
 - id: B
-  text: węże, mąż, dąb, kąt
+  text: k_t (np. prosty)
 - id: C
-  text: wąż, mężczyzna, dąb, piątek
+  text: ksi_życ (satelita Ziemi)
 - id: D
-  text: ramią, imię, dąb, wąs
+  text: pi_tek (dzień tygodnia)
 ### ANSWER
-A
+A, B, D
 ### EXPLANATION
-Wyrazy **wąż**, **mąż**, **dąb** i **kąt** piszemy przez **ą**. W pozostałych zestawach występują wyrazy z **ę** (*węże, mężczyzna, imię*).
+Litera **ą** występuje w wyrazach: **dąb**, **kąt** oraz **piątek**. W wyrazie **księżyc** wpisujemy **ę**.
+### SCORING
+mode: partial
+correct_option_points: 1
+incorrect_option_penalty: 0
 
 ## Q20
 type: true_false
 points: 1
 difficulty: medium
 ### QUESTION
-Wyraz **mężczyzna** piszemy przez **ę**, mimo że wyraz pokrewny **mąż** zapisujemy przez **ą**.
+Rzeczownik **mężczyzna** zapisujemy z literą **ę**, mimo że wyraz pokrewny **mąż** piszemy przez **ą**.
 ### ANSWER
 true
 ### EXPLANATION
@@ -399,7 +403,7 @@ type: open
 points: 1
 difficulty: hard
 ### QUESTION
-Uzupełnij brakującą literę (**ą** lub **ę**) w wyrazie: **ci_żar**. Wpisz cały wyraz.
+Zapisz cały wyraz po uzupełnieniu luki odpowiednią literą (**ą** lub **ę**): **ci_żar**.
 ### ANSWER
 ciężar
 ### EXPLANATION
@@ -433,20 +437,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie pary wyrazów, które poprawnie wyjaśniają pisownię spółgłoski dźwięcznej na końcu wyrazu.
+Zaznacz wszystkie luki, w które na końcu wyrazu należy wpisać spółgłoskę dźwięczną (**d**, **g** lub **ż**).
 ### OPTIONS
 - id: A
-  text: róg – rogu
+  text: sa_ (owocowy ogród)
 - id: B
-  text: sad – sadu
+  text: ró_ (np. ulicy lub jelenia)
 - id: C
-  text: nóż – noża
+  text: nó_ (sztuciec do krojenia)
 - id: D
-  text: wół – wołu
+  text: ko_ (zwierzę domowe mruczące)
 ### ANSWER
-A, B, C, D
+A, B, C
 ### EXPLANATION
-Wszystkie podane pary poprawnie uzasadniają pisownię: **róg** bo *rogu* (**g**), **sad** bo *sadu* (**d**), **nóż** bo *noża* (**ż**), a **wół** bo *wołu* (**ł** na końcu, ale w przykładach ubezdźwięcznień z materiału *wół – wołu* ilustruje parę form).
+Poprawne zapisy ze spółgłoską dźwięczną na końcu to: **sad** (*sadu* — **d**), **róg** (*rogu* — **g**) oraz **nóż** (*noża* — **ż**). Wyraz **kot** kończy się na bezdźwięczne **t** (*kota*).
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -457,7 +461,7 @@ type: open
 points: 1
 difficulty: hard
 ### QUESTION
-Zapisz poprawnie wyraz oznaczający owocowy ogród, który w wymowie kończy się na głoskę **t**, ale w piśmie ma literę dźwięczną.
+Zapisz cały wyraz oznaczający owocowy ogród po uzupełnieniu ostatniej litery: **sa_**.
 ### ANSWER
 sad
 ### EXPLANATION

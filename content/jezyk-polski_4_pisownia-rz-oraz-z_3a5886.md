@@ -63,20 +63,20 @@ type: multiple
 points: 2
 difficulty: easy
 ### QUESTION
-Zaznacz wyrazy, w których **rz** piszemy ze względu na obecność poprzedzającej spółgłoski (**p, b, t, d, k, g, ch, j, w**).
+Zaznacz luki, w które należy wpisać **rz** po spółgłoskach (**p, b, t, d, k, g, ch, j, w**).
 ### OPTIONS
 - id: A
-  text: grzyb
+  text: g_yb (leśny)
 - id: B
-  text: trzepak
+  text: t_epak (do dywanów)
 - id: C
-  text: wrzos
+  text: w_os (roślina wrzosowiskowa)
 - id: D
-  text: wierzyć
+  text: _aba (płaz zielony)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-W wyrazach **grzyb** (po *g*), **trzepak** (po *t*) oraz **wrzos** (po *w*) piszemy **rz** po spółgłoskach. W wyrazie **wierzyć** uzasadnieniem jest wymiana na **r** (*wiara*).
+W wyrazach **grzyb** (po *g*), **trzepak** (po *t*) oraz **wrzos** (po *w*) wpisujemy **rz** po spółgłoskach. Wyraz **żaba** zapisujemy z literą **ż**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -121,7 +121,7 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyraz **wieża** (wysoka budowla) piszemy przez **rz**, ponieważ wymienia się na **r** w słowie *wiara*.
+Rzeczownik **wieża** (wysoka budowla) zapisujemy przez **rz**, ponieważ wymienia się na **r** w słowie *wiara*.
 ### ANSWER
 false
 ### EXPLANATION
@@ -132,16 +132,16 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-Który z poniższych wyrazów uzasadnia pisownię **ż** przez wymianę **ż : ź**?
+W którym z poniższych wyrazów należy wpisać **ż** ze względu na wymianę **ż : ź**?
 ### OPTIONS
 - id: A
-  text: zagrożenie
+  text: zagro_enie (bo groźny)
 - id: B
-  text: mosiężny
+  text: mosię_ny (bo mosiądzu)
 - id: C
-  text: mażę
+  text: ma_ę (bo mazać)
 - id: D
-  text: ksiądz
+  text: dwo_ec (bo dworca)
 ### ANSWER
 A
 ### EXPLANATION
@@ -152,20 +152,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie wyrazy z **ż**, w których nie ma wymiany na **r** (wyrazy do zapamiętania).
+Zaznacz wszystkie luki, w które należy wpisać **ż** (wyrazy niewymienne do zapamiętania).
 ### OPTIONS
 - id: A
-  text: żelazo
+  text: _elazo (metal)
 - id: B
-  text: jeż
+  text: je_ (zwierzę z kolcami)
 - id: C
-  text: nóż
+  text: nó_ (narzędzie do krojenia)
 - id: D
-  text: dworzec
+  text: d_ewo (rośnie w lesie)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-Wyrazy **żelazo**, **jeż** i **nóż** piszemy przez **ż** (nie wymieniają się na *r*). Wyraz **dworzec** ma **rz**, bo *dworca*.
+Wyrazy **żelazo**, **jeż** i **nóż** piszemy przez **ż** (nie wymieniają się na *r*). W wyrazie **drzewo** wpisujemy **rz** po spółgłosce **d**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -230,7 +230,7 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyraz **mierzyć** piszemy przez **rz**, ponieważ wymienia się na **r** w wyrazie **miara**.
+Czasownik **mierzyć** zapisujemy przez **rz**, ponieważ wymienia się na **r** w wyrazie **miara**.
 ### ANSWER
 true
 ### EXPLANATION
@@ -241,7 +241,7 @@ type: open
 points: 1
 difficulty: medium
 ### QUESTION
-Uzupełnij brakującą literę (**rz** lub **ż**) w wyrazie oznaczającym stopień wyższy od przymiotnika *wąski*: **wę_szy**. Wpisz cały wyraz.
+Zapisz cały wyraz (stopień wyższy od przymiotnika *wąski*) po uzupełnieniu luki literą **rz** lub **ż**: **wę_szy**.
 ### ANSWER
 węższy
 ### EXPLANATION

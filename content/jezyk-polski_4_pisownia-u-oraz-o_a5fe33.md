@@ -37,27 +37,27 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-W którym wyrazie **ó** wymienia się na **o**?
+W którym z poniższych wyrazów w miejsce luki należy wpisać **ó** wymieniające się na **o**?
 ### OPTIONS
 - id: A
-  text: sól
+  text: s_l (przyprawa kuchenna)
 - id: B
-  text: pióro
+  text: r_ra (element instalacji wodnej)
 - id: C
-  text: król
+  text: c_kier (słodki dodatek)
 - id: D
-  text: ból
+  text: r_ch (przemieszczanie się)
 ### ANSWER
 A
 ### EXPLANATION
-**Sól** wymienia się na **o** w wyrazie **sole**. Wyraz *pióro* wymienia się na *pierze* (**ó : e**), natomiast *król* i *ból* mają **ó** niewymienne.
+Wpisujemy **ó** w wyrazie **sól**, ponieważ wymienia się na **o** w wyrazie **sole**. Wyrazy *rura*, *cukier* i *ruch* piszemy przez **u**.
 
 ## Q2
 type: single
 points: 1
 difficulty: easy
 ### QUESTION
-Jaką literę wpiszesz w wyrazie: **garn_szek**?
+Jaką literę wpiszesz w luce w wyrazie: **garn_szek**?
 ### OPTIONS
 - id: A
   text: u
@@ -73,20 +73,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wyrazy, w których **ó** wymienia się na **e**.
+Zaznacz luki, w które należy wpisać **ó** wymieniające się na **e**.
 ### OPTIONS
 - id: A
-  text: brzózka
+  text: brz_zka (bo brzezina)
 - id: B
-  text: niósł
+  text: ni_sł (bo niesie)
 - id: C
-  text: pióro
+  text: pi_ro (bo pierze)
 - id: D
-  text: wóz
+  text: b_rza (zjawisko pogodowe)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-**Brzózka** wymienia się na *brzezina*, **niósł** na *niesie*, a **pióro** na *pierze*. Wyraz **wóz** wymienia się na *wozy* (**ó : o**).
+Poprawne zapisy z **ó** to: **brzózka** (*brzezina*), **niósł** (*niesie*) oraz **pióro** (*pierze*). Wyraz **burza** piszemy przez **u**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -97,7 +97,7 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyraz **kura** piszemy przez **u**, ponieważ nie ma uzasadnienia dla pisowni przez **ó**.
+Rzeczownik **kura** zapisujemy z literą **u**, ponieważ nie ma uzasadnienia dla pisowni przez **ó**.
 ### ANSWER
 true
 ### EXPLANATION
@@ -108,20 +108,20 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-Która z poniższych pułapek ortograficznych zawiera **ó niewymienne**?
+W którym z poniższych wyrazów należy wpisać **ó niewymienne**?
 ### OPTIONS
 - id: A
-  text: wróbel
+  text: wr_bel (mały ptak)
 - id: B
-  text: sukienka
+  text: s_kienka (element garderoby)
 - id: C
-  text: lód
+  text: k_ltura (np. osobista)
 - id: D
-  text: dół
+  text: n_da (brak zajęcia)
 ### ANSWER
 A
 ### EXPLANATION
-**Wróbel** (podobnie jak *góra*) zawiera **ó** niewymienne. *Sukienka* ma **u**, a *lód* (*lodem*) i *dół* (*doły*) mają **ó** wymienne na **o**.
+Wyraz **wróbel** (podobnie jak *góra*) zawiera **ó** niewymienne. Wyrazy *sukienka*, *kultura* i *nuda* piszemy przez **u**.
 
 ## Q6
 type: open
@@ -142,20 +142,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie poprawne formy wyrazów z cząstkami **-ów**, **-ówka**, **-ówna**.
+Zaznacz wszystkie luki, które należy uzupełnić literą **ó** w zakończeniach **-ów**, **-ówka**, **-ówna**.
 ### OPTIONS
 - id: A
-  text: kartkówka
+  text: kartk_wka
 - id: B
-  text: kreskówka
+  text: kresk_wka
 - id: C
-  text: królówna
+  text: król_wna
 - id: D
-  text: domów
+  text: pak_nek
 ### ANSWER
-A, B, C, D
+A, B, C
 ### EXPLANATION
-Wszystkie podane wyrazy zawierają zakończenia **-ówka**, **-ówna** lub **-ów**, w których zawsze piszemy **ó**.
+W zakończeniach **-ówka** (*kartkówka, kreskówka*) oraz **-ówna** (*królówna*) piszemy **ó**. W zakończeniu **-unek** (*pakunek*) zawsze piszemy **u**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -166,16 +166,16 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-Który z wyrazów rozpoczynających się na literę **ó** został zapisany poprawnie?
+W którym z poniższych wyrazów na początku należy wpisać literę **ó**?
 ### OPTIONS
 - id: A
-  text: ówczesny
+  text: _wczesny
 - id: B
-  text: ólica
+  text: _lica
 - id: C
-  text: ócho
+  text: _cho
 - id: D
-  text: óczyć
+  text: _czyć
 ### ANSWER
 A
 ### EXPLANATION
@@ -186,7 +186,7 @@ type: open
 points: 1
 difficulty: easy
 ### QUESTION
-Uzupełnij brakującą literę (**u** lub **ó**) w wyrazie: **r_wnanie**. Wpisz cały wyraz.
+Zapisz cały wyraz po uzupełnieniu luki odpowiednią literą (**u** lub **ó**): **r_wnanie**.
 ### ANSWER
 równanie
 ### EXPLANATION
@@ -200,20 +200,20 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-W którym zestawie wszystkie wyrazy piszemy przez **ó niewymienne**?
+W którym zestawie wszystkie luki należy uzupełnić literą **ó**?
 ### OPTIONS
 - id: A
-  text: stróż, skóra, ogólny
+  text: str_ż, sk_ra, _gólny
 - id: B
-  text: stróż, dróżka, król
+  text: str_ż, k_ra, kr_l
 - id: C
-  text: źródło, wół, mózg
+  text: źr_dło, b_t, m_zg
 - id: D
-  text: góra, stół, ból
+  text: g_ra, _lica, b_l
 ### ANSWER
 A
 ### EXPLANATION
-**Stróż**, **skóra** i **ogólny** mają **ó** niewymienne. W pozostałych zestawach pojawiają się wyrazy wymienne: *dróżka* (*droga*), *wół* (*woły*), *stół* (*stoły*).
+Wszystkie wyrazy w pierwszym zestawie (**stróż**, **skóra**, **ogólny**) piszemy przez **ó** niewymienne. W pozostałych zestawach występują wyrazy z **u** (*kura, but, ulica*).
 
 ## Q11
 type: true_false

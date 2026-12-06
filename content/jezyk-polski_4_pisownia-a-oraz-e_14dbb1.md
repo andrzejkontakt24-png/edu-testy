@@ -30,20 +30,20 @@ type: single
 points: 1
 difficulty: easy
 ### QUESTION
-Który z poniższych wyrazów zapisujemy z literą **ą**?
+W którym z poniższych wyrazów w miejsce luki należy wpisać literę **ą**?
 ### OPTIONS
 - id: A
-  text: dąb
+  text: d_b (drzewo liściaste)
 - id: B
-  text: imię
+  text: imi_ (np. Jan lub Anna)
 - id: C
-  text: księżyc
+  text: ksi_życ (świeci nocą na niebie)
 - id: D
-  text: więcej
+  text: wi_cej (przeciwieństwo słowa mniej)
 ### ANSWER
 A
 ### EXPLANATION
-Wyraz **dąb** piszemy przez **ą** (por. *dęby*). Wyrazy *imię, księżyc, więcej* zawierają literę **ę**.
+Literę **ą** wpisujemy w wyrazie **dąb** (por. *dęby*). Wyrazy *imię, księżyc, więcej* zawierają literę **ę**.
 
 ## Q2
 type: single
@@ -53,9 +53,9 @@ difficulty: easy
 Wybierz poprawny zapis brakującej litery w wyrazie oznaczającym dzień tygodnia: **pi_tek**.
 ### OPTIONS
 - id: A
-  text: ą (piątek)
+  text: ą
 - id: B
-  text: ę (piętek)
+  text: ę
 ### ANSWER
 A
 ### EXPLANATION
@@ -66,20 +66,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie wyrazy, które poprawnie zapisujemy z literą **ę**.
+Zaznacz wszystkie luki, w które należy wpisać samogłoskę nosową **ę**.
 ### OPTIONS
 - id: A
-  text: księżyc
+  text: ksi_życ (satelita Ziemi)
 - id: B
-  text: więcej
+  text: wi_cej (w większej ilości)
 - id: C
-  text: ziemię
+  text: ziemi_ (np. kopać w ogrodzie)
 - id: D
-  text: wąs
+  text: w_s (zarost pod nosem)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-Wyrazy **księżyc**, **więcej** i **ziemię** zapisujemy z samogłoską nosową **ę**. Wyraz **wąs** piszemy przez **ą**.
+Literę **ę** wpisujemy w wyrazach: **księżyc**, **więcej** oraz **ziemię**. Wyraz **wąs** piszemy przez **ą**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -90,7 +90,7 @@ type: true_false
 points: 1
 difficulty: medium
 ### QUESTION
-W liczbie pojedynczej piszemy **wąż** (przez **ą**), a w liczbie mnogiej piszemy **węże** (przez **ę**).
+W liczbie pojedynczej zapisujemy **wąż** (przez **ą**), a w liczbie mnogiej **węże** (przez **ę**).
 ### ANSWER
 true
 ### EXPLANATION
@@ -101,11 +101,11 @@ type: open
 points: 1
 difficulty: medium
 ### QUESTION
-Uzupełnij brakującą literę (**ą** lub **ę**) w wyrazie: **pi_ść** (zaciśnięta dłoń). Wpisz cały wyraz.
+Zapisz cały wyraz (zaciśnięta dłoń) po uzupełnieniu luki odpowiednią literą (**ą** lub **ę**): **pi_ść**.
 ### ANSWER
 pięść
 ### EXPLANATION
-Wyraz **pięść** piszemy przez **ę** (mimo wymowy bliskiej *piąść* u niektórych osób; poprawna forma to **pięść** — uwaga na poprawne rozróżnienie).
+Wyraz **pięść** piszemy przez **ę** (mimo wymowy bliskiej *piąść* u niektórych osób; poprawna forma to **pięść**).
 ### ACCEPT
 mode: exact
 values: pięść
@@ -135,7 +135,7 @@ type: open
 points: 1
 difficulty: easy
 ### QUESTION
-Uzupełnij brakującą literę (**ą** lub **ę**) w wyrazie oznaczającym figurę geometryczną lub miejsce w pokoju: **k_t**. Wpisz cały wyraz.
+Zapisz cały wyraz (figura geometryczna lub miejsce w pokoju) po uzupełnieniu luki literą **ą** lub **ę**: **k_t**.
 ### ANSWER
 kąt
 ### EXPLANATION

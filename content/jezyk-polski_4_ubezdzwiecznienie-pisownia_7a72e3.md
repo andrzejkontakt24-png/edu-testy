@@ -30,9 +30,9 @@ difficulty: easy
 Jaką literę należy napisać na końcu wyrazu: **chle_**?
 ### OPTIONS
 - id: A
-  text: b (chleb)
+  text: b
 - id: B
-  text: p (chlep)
+  text: p
 ### ANSWER
 A
 ### EXPLANATION
@@ -63,20 +63,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wszystkie wyrazy, które na końcu zapisujemy literą dźwięczną, mimo że w wymowie słyszymy głoskę bezdźwięczną.
+Zaznacz wszystkie luki, w które na końcu wyrazu należy wpisać literę dźwięczną (**b**, **d**, **g** lub **ż**).
 ### OPTIONS
 - id: A
-  text: sad
+  text: sa_ (ogród z drzewami owocowymi)
 - id: B
-  text: nóż
+  text: nó_ (narzędzie do krojenia chleba)
 - id: C
-  text: chleb
+  text: chle_ (pieczywo)
 - id: D
-  text: róg
+  text: pło_ (ogrodzenie z desek)
 ### ANSWER
-A, B, C, D
+A, B, C
 ### EXPLANATION
-Wszystkie podane wyrazy ulegają ubezdźwięcznieniu na końcu: **sad** (*sadu* – **d**), **nóż** (*noża* – **ż**), **chleb** (*chleba* – **b**), **róg** (*rogu* – **g**).
+Spółgłoskę dźwięczną na końcu mają wyrazy: **sad** (*sadu* — **d**), **nóż** (*noża* — **ż**) oraz **chleb** (*chleba* — **b**). Wyraz **płot** kończy się na literę bezdźwięczną **t** (*płotu*).
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -101,7 +101,7 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyraz **sad** (ogród z drzewami owocowymi) zapisujemy przez **t** na końcu, tak jak go słyszymy.
+Rzeczownik **sad** (ogród z drzewami owocowymi) zapisujemy przez **t** na końcu, tak jak go słyszymy.
 ### ANSWER
 false
 ### EXPLANATION
@@ -112,7 +112,7 @@ type: open
 points: 1
 difficulty: hard
 ### QUESTION
-Uzupełnij brakującą literę na końcu wyrazu: **sa_** (np. jabłoniowy). Wpisz cały wyraz.
+Zapisz cały wyraz (np. jabłoniowy) po uzupełnieniu brakującej litery na końcu: **sa_**.
 ### ANSWER
 sad
 ### EXPLANATION

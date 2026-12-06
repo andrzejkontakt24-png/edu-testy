@@ -51,20 +51,20 @@ type: multiple
 points: 2
 difficulty: easy
 ### QUESTION
-Zaznacz wszystkie wyrazy, w których **ch** piszemy dlatego, że występuje po literze **s**.
+Zaznacz wszystkie luki, w które należy wpisać **ch** ze względu na pozycję po literze **s**.
 ### OPTIONS
 - id: A
-  text: schody
+  text: s_ody (prowadzą na piętro)
 - id: B
-  text: schować
+  text: s_ować (ukryć coś)
 - id: C
-  text: schronienie
+  text: s_ronienie (bezpieczne miejsce)
 - id: D
-  text: historia
+  text: _istoria (przedmiot szkolny)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-Wyrazy **schody**, **schować** i **schronienie** piszemy przez **ch**, ponieważ dwuznak ten stoi po literze **s**. Wyraz **historia** piszemy przez **h**.
+W wyrazach **schody**, **schować** i **schronienie** wpisujemy **ch**, ponieważ dwuznak ten stoi po literze **s**. W wyrazie **historia** wpisujemy **h**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -75,20 +75,20 @@ type: single
 points: 1
 difficulty: medium
 ### QUESTION
-Który z poniższych wyrazów piszemy przez **h** ze względu na jego obce pochodzenie?
+W którym z poniższych wyrazów należy wpisać **h** ze względu na jego obce pochodzenie?
 ### OPTIONS
 - id: A
-  text: harmonia
+  text: _armonia (zgodność dźwięków)
 - id: B
-  text: kruchy
+  text: kru_y (łatwo się łamie)
 - id: C
-  text: mech
+  text: me_ (roślina leśna)
 - id: D
-  text: głuchy
+  text: głu_y (niesłyszący)
 ### ANSWER
 A
 ### EXPLANATION
-**Harmonia** (podobnie jak *historia, herbata, humor, hotel, horyzont, bohater*) jest wyrazem obcego pochodzenia, dlatego piszemy ją przez **h**.
+**Harmonia** (podobnie jak *historia, herbata, humor, hotel, horyzont, bohater*) jest wyrazem obcego pochodzenia, dlatego wpisujemy w niej **h**.
 
 ## Q4
 type: open
@@ -109,7 +109,7 @@ type: true_false
 points: 1
 difficulty: easy
 ### QUESTION
-Wyrazy **dach**, **mech** oraz **pech** piszemy przez **ch**, ponieważ spółgłoska ta znajduje się na końcu wyrazu.
+Wyrazy **dach**, **mech** oraz **pech** zapisujemy przez **ch**, ponieważ spółgłoska ta znajduje się na końcu wyrazu.
 ### ANSWER
 true
 ### EXPLANATION
@@ -120,7 +120,7 @@ type: single
 points: 1
 difficulty: hard
 ### QUESTION
-Wskaż poprawny zapis imienia/nazwiska oraz jego formy pokrewnej:
+Wskaż poprawny zapis nazwiska oraz jego formy pokrewnej:
 ### OPTIONS
 - id: A
   text: Sapieha – Sapieżanka
@@ -140,20 +140,20 @@ type: multiple
 points: 2
 difficulty: medium
 ### QUESTION
-Zaznacz wyrazy z **ch**, które wymienia się na **sz**.
+Zaznacz luki, w które należy wpisać **ch** wymieniające się na **sz**.
 ### OPTIONS
 - id: A
-  text: kruchy
+  text: kru_y (bo kruszyć)
 - id: B
-  text: głuchy
+  text: głu_y (bo głuszyć)
 - id: C
-  text: duch
+  text: du_ (bo dusza)
 - id: D
-  text: humor
+  text: _umor (dobry nastrój)
 ### ANSWER
 A, B, C
 ### EXPLANATION
-**Kruchy** wymienia się na *kruszyć*, **głuchy** na *głuszyć*, a **duch** na *dusza*. Wyraz **humor** piszemy przez **h**.
+Wpisujemy **ch** w wyrazach: **kruchy** (*kruszyć*), **głuchy** (*głuszyć*) oraz **duch** (*dusza*). Wyraz **humor** zapisujemy przez **h**.
 ### SCORING
 mode: partial
 correct_option_points: 1
@@ -164,7 +164,7 @@ type: open
 points: 1
 difficulty: easy
 ### QUESTION
-Uzupełnij brakującą literę (**ch** lub **h**) w nazwie gorącego napoju: **_erbata**. Wpisz cały wyraz.
+Zapisz cały wyraz (nazwę gorącego napoju) po uzupełnieniu pierwszej litery (**ch** lub **h**): **_erbata**.
 ### ANSWER
 herbata
 ### EXPLANATION
@@ -198,7 +198,7 @@ type: true_false
 points: 1
 difficulty: medium
 ### QUESTION
-Wyraz **bohater** piszemy przez **ch**, ponieważ wymienia się na **sz**.
+Rzeczownik **bohater** zapisujemy przez **ch**, ponieważ wymienia się na **sz**.
 ### ANSWER
 false
 ### EXPLANATION
